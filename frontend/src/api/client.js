@@ -1,21 +1,35 @@
-// Central API helper.
-// In the shared skeleton, passes x-user-id stub header from localStorage.
-// Member 1 replaces this with Authorization: Bearer <token> and 401 handling.
+const TOKEN_KEY = 'club_election_token';
+const EXPIRES_KEY = 'club_election_expires_at';
 
-const STUB_KEY = 'stub_user_id';
-
-export function getStubUserId() {
-  return localStorage.getItem(STUB_KEY) || '2'; // Default: Voter 1 (alice@club.edu)
+export function getAuthToken() {
+  const token = localStorage.getItem(TOKEN_KEY);
+  const expiresAt = Number(localStorage.getItem(EXPIRES_KEY) || 0);
+  if (!token || !expiresAt || Date.now() >= expiresAt) {
+    clearAuthSession();
+    return null;
+  }
+  return token;
 }
 
-export function setStubUserId(id) {
-  localStorage.setItem(STUB_KEY, String(id));
+export function getSessionExpiresAt() {
+  return Number(localStorage.getItem(EXPIRES_KEY) || 0);
+}
+
+export function setAuthSession(token, expiresAt) {
+  localStorage.setItem(TOKEN_KEY, token);
+  localStorage.setItem(EXPIRES_KEY, String(expiresAt));
+}
+
+export function clearAuthSession() {
+  localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(EXPIRES_KEY);
 }
 
 export async function apiFetch(path, options = {}) {
+  const token = getAuthToken();
   const headers = {
     'Content-Type': 'application/json',
-    'x-user-id': getStubUserId(),
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
     ...(options.headers || {}),
   };
 
@@ -23,6 +37,10 @@ export async function apiFetch(path, options = {}) {
   const data = await res.json().catch(() => ({}));
 
   if (!res.ok) {
+    if (res.status === 401) {
+      clearAuthSession();
+      window.dispatchEvent(new CustomEvent('auth:expired', { detail: data.error }));
+    }
     const err = new Error(data.error || `Request failed (${res.status})`);
     err.status = res.status;
     throw err;

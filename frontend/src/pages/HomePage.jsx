@@ -10,8 +10,7 @@ export default function HomePage() {
       <div className="card">
         <h1>Club Election — Online Voting System</h1>
         <p className="muted">
-          Shared team skeleton is ready. Use the stub user switcher in the navbar (or real login
-          once Member 1 merges) to work on features in parallel.
+          Sign in to view upcoming, running, and closed elections or cast your vote.
         </p>
 
         {user ? (
@@ -20,31 +19,36 @@ export default function HomePage() {
             <strong>{user.role}</strong>
           </div>
         ) : (
-          <div className="alert alert-error">You are currently logged out.</div>
+          <div className="alert alert-info">
+            Please <Link to="/login">Login</Link> or <Link to="/register">Register</Link> to
+            access voting pages.
+          </div>
         )}
 
         <div className="grid">
           <div className="card">
-            <h3>Member 1: Auth & Protection</h3>
-            <p className="muted">F1 Registration/Login + F2 20-min Session & Route Guards</p>
-            <Link className="btn" to="/login">
-              Go to Login
-            </Link>
-          </div>
-          <div className="card">
-            <h3>Member 2: Elections</h3>
-            <p className="muted">F3 Admin Election Management + F4 Grouped Election Listing</p>
+            <h3>Elections</h3>
+            <p className="muted">Browse Upcoming, Running, and Closed elections.</p>
             <Link className="btn" to="/elections">
               View Elections
             </Link>
           </div>
           <div className="card">
-            <h3>Member 3: Voting & Receipts</h3>
-            <p className="muted">F5 Cast Vote + F6 Unique Receipt & My Votes</p>
+            <h3>My Votes</h3>
+            <p className="muted">Verify elections you voted in with your receipt codes.</p>
             <Link className="btn" to="/my-votes">
               My Votes
             </Link>
           </div>
+          {user?.role === 'admin' && (
+            <div className="card">
+              <h3>Admin Panel</h3>
+              <p className="muted">Create elections and manage candidates.</p>
+              <Link className="btn" to="/admin/elections">
+                Manage Elections
+              </Link>
+            </div>
+          )}
         </div>
       </div>
     </div>
