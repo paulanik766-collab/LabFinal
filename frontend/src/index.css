@@ -200,3 +200,86 @@ h1, h2, h3 {
   color: var(--muted);
   font-size: 0.9rem;
 }
+
+.badge-running {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge-upcoming {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge-closed {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.vote-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.candidate-list {
+  display: grid;
+  gap: 10px;
+}
+
+.candidate-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  background: #f8fafc;
+  transition: all 0.15s ease;
+}
+
+.candidate-option:hover {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+
+.candidate-option.selected {
+  border-color: var(--primary);
+  background: #eff6ff;
+}
+
+.candidate-option input[type='radio'] {
+  margin-top: 4px;
+  accent-color: var(--primary);
+}
+
+.receipt-card {
+  border-left: 4px solid var(--success);
+  background: #f0fdf4;
+}
+
+.receipt-code-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.receipt-code {
+  display: inline-block;
+  margin-top: 2px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
