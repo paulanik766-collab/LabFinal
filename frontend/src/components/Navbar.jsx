@@ -1,9 +1,15 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 export default function Navbar() {
-  const { user, stubId, switchStubUser } = useAuth();
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    logout();
+    navigate('/login');
+  }
 
   return (
     <nav className="navbar">
@@ -12,11 +18,11 @@ export default function Navbar() {
           Club Election Voting
         </Link>
         <div className="nav-links">
-          <Link to="/elections">Elections</Link>
-          <Link to="/my-votes">My Votes</Link>
+          {user && <Link to="/elections">Elections</Link>}
+          {user && <Link to="/my-votes">My Votes</Link>}
           {user?.role === 'admin' && <Link to="/admin/elections">Admin Panel</Link>}
-          <Link to="/login">Login</Link>
-          <Link to="/register">Register</Link>
+          {!user && <Link to="/login">Login</Link>}
+          {!user && <Link to="/register">Register</Link>}
         </div>
       </div>
 
@@ -29,24 +35,13 @@ export default function Navbar() {
             <span className={`badge ${user.role === 'admin' ? 'badge-admin' : 'badge-voter'}`}>
               {user.role}
             </span>
+            <button type="button" className="btn btn-secondary" onClick={handleLogout}>
+              Logout
+            </button>
           </>
         ) : (
-          <span className="muted">Logged out</span>
+          <span className="muted">Not signed in</span>
         )}
-
-        {/* Dev Stub Switcher: allows Members 2 & 3 to test Admin/Voter before Member 1 merges real auth */}
-        <select
-          aria-label="Stub user switcher"
-          value={stubId}
-          onChange={(e) => switchStubUser(e.target.value)}
-          style={{ padding: '4px 8px', borderRadius: 6, border: '1px solid #cbd5e1' }}
-        >
-          <option value="1">Stub: Admin (00000001)</option>
-          <option value="2">Stub: Voter Alice (20241001)</option>
-          <option value="3">Stub: Voter Bob (20241002)</option>
-          <option value="4">Stub: Voter Charlie (20241003)</option>
-          <option value="none">Stub: Logged Out</option>
-        </select>
       </div>
     </nav>
   );
